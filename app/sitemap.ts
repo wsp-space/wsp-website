@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/about',
     '/projects',
     '/blog',
+    '/sponsors',
     '/join',
     ...projects.map((project) => `/projects/${project.slug}`),
     ...posts.map((post) => `/blog/${post.slug}`),

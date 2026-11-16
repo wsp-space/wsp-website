@@ -11,6 +11,7 @@ const links = [
   ...(features.archive ? [{ href: '/archive', label: '過去プロジェクト' }] : []),
   { href: '/blog', label: 'ブログ' },
   { href: '/about', label: '団体について' },
+  { href: '/sponsors', label: '協賛' },
   { href: '/join', label: '参加する' },
 ]
 

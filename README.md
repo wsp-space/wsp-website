@@ -50,6 +50,7 @@ tags:
 - プロジェクト紹介も同じ仕組みで、`content/projects/<名前>/index.md` に置きます。PM のメッセージは先頭の `pm:` に書きます。
 - 過去プロジェクトは `content/archive/<名前>/index.md` です。`category`（`rocket` か `balloon`）と `year` で並び、`facts` に打上日や高度などの表を、`pm` に PM のメッセージを書きます。書き方は `content/archive/sample-rocket-2025` を見てください。
 - 代表のメッセージは `lib/site.ts` の `representative` にあります。
+- 協賛企業は `lib/sponsors.ts` に書き、ロゴは `public/sponsors/` に置きます。協賛の問い合わせ先は `lib/site.ts` の `sponsorContact` です。
 - 記事や画像を足したあとは、開発サーバーを入れ直してください。起動時に画像を `public/media` へコピーします。
 
 `main` へ push すると、GitHub Actions がビルドして Pages を更新します。

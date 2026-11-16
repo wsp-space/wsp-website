@@ -7,6 +7,8 @@ export const site = {
   repo: 'https://github.com/wsp-space/wsp-website',
   org: 'https://github.com/wsp-space',
   joinForm: 'https://forms.cloud.microsoft/r/srE7ADRLKr',
+  // 協賛のお問い合わせ先のメールアドレス。空のときは Instagram への案内になります。
+  sponsorContact: '',
 }
 
 // 公開するページの切り替え。

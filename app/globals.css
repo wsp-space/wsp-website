@@ -1095,6 +1095,80 @@ img {
   color: #1a1408;
 }
 
+.sponsor-tier {
+  margin-top: 18px;
+}
+
+.sponsor-tier h3 {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-family: var(--latin);
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+.sponsor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(200px,1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sponsor-tier-gold .sponsor-grid {
+  grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+}
+
+.sponsor-grid li {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+}
+
+.sponsor-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 110px;
+  padding: 18px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sponsor-tier-gold .sponsor-cell {
+  min-height: 150px;
+}
+
+a.sponsor-cell:hover {
+  background: rgba(255,161,0,.06);
+}
+
+.sponsor-cell img {
+  display: block;
+  max-width: 100%;
+  max-height: 72px;
+  object-fit: contain;
+}
+
+.sponsor-tier-gold .sponsor-cell img {
+  max-height: 100px;
+}
+
+.sponsor-name {
+  font-weight: 700;
+  text-align: center;
+}
+
+.sponsor-returns {
+  margin: 12px 0 0;
+  padding-left: 1.2em;
+}
+
+.sponsor-returns li+li {
+  margin-top: 6px;
+}
+
 @media (max-width: 980px) {
   .footer-grid,
   .role-list,

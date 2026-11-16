@@ -9,6 +9,13 @@ export const site = {
   joinForm: 'https://forms.cloud.microsoft/r/srE7ADRLKr',
 }
 
+// 公開するページの切り替え。
+// archive を false にすると、過去プロジェクト（/archive）のページを書き出さず、
+// ヘッダー・フッター・活動紹介からのリンクも消えます。true に戻せば再公開されます。
+export const features = {
+  archive: false,
+}
+
 export const socialLinks = [
   { label: 'Instagram', href: 'https://www.instagram.com/wsp_wadai' },
   { label: 'X', href: 'https://x.com/wsp_wadai' },

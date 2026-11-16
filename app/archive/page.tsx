@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import { ArchiveRail } from '@/components/ArchiveRail'
 import { getArchive, type ArchiveCategory } from '@/lib/content'
+import { features } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: '過去プロジェクト',
@@ -13,6 +15,8 @@ const categories: { key: ArchiveCategory; kicker: string; title: string }[] = [
 ]
 
 export default async function ArchivePage() {
+  if (!features.archive) notFound()
+
   const entries = await getArchive()
 
   return (

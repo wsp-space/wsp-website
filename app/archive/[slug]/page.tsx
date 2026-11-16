@@ -3,24 +3,30 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PersonMessage } from '@/components/PersonMessage'
 import { getArchive, getArchiveEntry } from '@/lib/content'
+import { features } from '@/lib/site'
 
 export const dynamicParams = false
 
 const kickers = { rocket: 'Rocket', balloon: 'Balloon' } as const
 
+// 非公開のときも静的書き出しには最低一つの slug が要るので、ダミーを一つ渡して notFound にする
+const hiddenSlug = '_hidden'
+
 export async function generateStaticParams() {
+  if (!features.archive) return [{ slug: hiddenSlug }]
   const entries = await getArchive()
   return entries.map((entry) => ({ slug: entry.slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const entry = await getArchiveEntry(slug)
+  const entry = features.archive ? await getArchiveEntry(slug) : undefined
   if (!entry) return { title: '見つかりません' }
   return { title: entry.title, description: entry.excerpt }
 }
 
 export default async function ArchiveEntryPage({ params }: { params: Promise<{ slug: string }> }) {
+  if (!features.archive) notFound()
   const { slug } = await params
   const entry = await getArchiveEntry(slug)
   if (!entry) notFound()

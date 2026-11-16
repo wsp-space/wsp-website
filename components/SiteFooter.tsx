@@ -1,10 +1,10 @@
 import Link from 'next/link'
-import { media, site, socialLinks } from '@/lib/site'
+import { features, media, site, socialLinks } from '@/lib/site'
 
 const siteLinks = [
   { href: '/', label: 'トップ' },
   { href: '/projects', label: '活動紹介' },
-  { href: '/archive', label: '過去プロジェクト' },
+  ...(features.archive ? [{ href: '/archive', label: '過去プロジェクト' }] : []),
   { href: '/blog', label: 'ブログ' },
   { href: '/about', label: '団体について' },
   { href: '/join', label: '参加する' },

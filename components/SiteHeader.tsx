@@ -3,12 +3,12 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { media } from '@/lib/site'
+import { features, media } from '@/lib/site'
 
 const links = [
   { href: '/', label: 'トップ' },
   { href: '/projects', label: '活動紹介' },
-  { href: '/archive', label: '過去プロジェクト' },
+  ...(features.archive ? [{ href: '/archive', label: '過去プロジェクト' }] : []),
   { href: '/blog', label: 'ブログ' },
   { href: '/about', label: '団体について' },
   { href: '/join', label: '参加する' },

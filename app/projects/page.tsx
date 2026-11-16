@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { PersonMessage } from '@/components/PersonMessage'
 import { ProjectCard } from '@/components/ProjectCard'
 import { getProjects } from '@/lib/content'
-import { representative } from '@/lib/site'
+import { features, representative } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: '活動紹介',
@@ -47,11 +47,13 @@ export default async function ProjectsPage() {
         ))}
       </div>
 
-      <p className="more-link">
-        <Link href="/archive" className="text-link">
-          過去プロジェクトを見る
-        </Link>
-      </p>
+      {features.archive ? (
+        <p className="more-link">
+          <Link href="/archive" className="text-link">
+            過去プロジェクトを見る
+          </Link>
+        </p>
+      ) : null}
     </div>
   )
 }

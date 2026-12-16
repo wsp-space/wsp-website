@@ -1,28 +1,31 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PersonMessage } from '@/components/PersonMessage'
-import { getArchive, getArchiveEntry } from '@/lib/content'
+import { getArchive, getArchiveEntry, placeholderSlug, staticSlugs } from '@/lib/content'
 import { features } from '@/lib/site'
 
 export const dynamicParams = false
 
 const kickers = { rocket: 'Rocket', balloon: 'Balloon' } as const
 
-// 非公開のときも静的書き出しには最低一つの slug が要るので、ダミーを一つ渡して notFound にする
-const hiddenSlug = '_hidden'
-
 export async function generateStaticParams() {
-  if (!features.archive) return [{ slug: hiddenSlug }]
-  const entries = await getArchive()
-  return entries.map((entry) => ({ slug: entry.slug }))
+  // 過去プロジェクトごと非公開のときも、ダミーを一つ渡して 404 にする
+  if (!features.archive) return [{ slug: placeholderSlug }]
+  return staticSlugs(await getArchive())
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const entry = features.archive ? await getArchiveEntry(slug) : undefined
   if (!entry) return { title: '見つかりません' }
-  return { title: entry.title, description: entry.excerpt }
+  return pageMetadata({
+    title: entry.title,
+    description: entry.excerpt,
+    path: `/archive/${entry.slug}`,
+    image: entry.cover,
+  })
 }
 
 export default async function ArchiveEntryPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -44,6 +47,7 @@ export default async function ArchiveEntryPage({ params }: { params: Promise<{ s
           <h1>{entry.title}</h1>
           <p className="lede">{entry.excerpt}</p>
           <div className="article-meta">
+            {entry.hidden ? <span className="status status-hidden">非公開</span> : null}
             {entry.status ? <span className="status">{entry.status}</span> : null}
             <Link href="/archive">過去プロジェクト一覧</Link>
           </div>

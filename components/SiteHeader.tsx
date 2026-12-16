@@ -9,8 +9,9 @@ const links = [
   { href: '/', label: 'トップ' },
   { href: '/projects', label: '活動紹介' },
   ...(features.archive ? [{ href: '/archive', label: '過去プロジェクト' }] : []),
-  { href: '/blog', label: 'ブログ' },
+  { href: '/blog', label: 'ニュース' },
   { href: '/about', label: '団体について' },
+  { href: '/sponsors', label: '協賛' },
   { href: '/join', label: '参加する' },
 ]
 

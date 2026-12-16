@@ -22,6 +22,7 @@ export type Entry = {
   excerpt: string
   cover?: string
   tags: string[]
+  authors: string[]
   status?: string
   kicker?: string
   order: number
@@ -30,10 +31,27 @@ export type Entry = {
   year?: number
   period?: string
   facts: Fact[]
+  hidden: boolean
   html: string
 }
 
-const showDrafts = process.env.SHOW_DRAFTS === '1'
+// 非公開の記事（先頭に published: false か draft: true がある記事）は、本番のビルドでは書き出さない。
+// 開発サーバー（bun run dev）では「非公開」の印を付けて表示し、公開前に確認できるようにする。
+// ビルドでも表示したいときは SHOW_DRAFTS=1 を付ける。
+const showHidden = process.env.NODE_ENV === 'development' || process.env.SHOW_DRAFTS === '1'
+
+function isHidden(data: Record<string, unknown>) {
+  return data.published === false || data.draft === true
+}
+
+// 静的書き出しでは、[slug] のページに最低一つの slug が要る。
+// 全部非公開のときはダミーを一つ渡し、ページ側で 404 にする。
+export const placeholderSlug = '_hidden'
+
+export function staticSlugs(entries: { slug: string }[]) {
+  if (entries.length === 0) return [{ slug: placeholderSlug }]
+  return entries.map((entry) => ({ slug: entry.slug }))
+}
 
 function asString(value: unknown, fallback = '') {
   return typeof value === 'string' ? value : fallback
@@ -56,6 +74,13 @@ function asTags(value: unknown) {
 
 function asOrder(value: unknown) {
   return typeof value === 'number' && Number.isFinite(value) ? value : 100
+}
+
+// author は一人なら文字列、複数なら [ ] で並べる
+function asAuthors(value: unknown): string[] {
+  if (typeof value === 'string') return value.trim() ? [value.trim()] : []
+  if (Array.isArray(value)) return value.map((item) => String(item).trim()).filter(Boolean)
+  return []
 }
 
 function asYear(value: unknown) {
@@ -136,7 +161,8 @@ async function loadCollection(collection: Collection): Promise<Entry[]> {
     if (!fs.existsSync(indexPath)) continue
 
     const parsed = matter(fs.readFileSync(indexPath, 'utf8'))
-    if (parsed.data.draft === true && !showDrafts) continue
+    const hidden = isHidden(parsed.data)
+    if (hidden && !showHidden) continue
 
     const data = parsed.data
     const cover = asString(data.cover)
@@ -147,6 +173,7 @@ async function loadCollection(collection: Collection): Promise<Entry[]> {
       excerpt: asString(data.excerpt) || excerptFrom(parsed.content),
       cover: cover ? media(resolveMedia(collection, entry.name, cover)) : undefined,
       tags: asTags(data.tags),
+      authors: asAuthors(data.author ?? data.authors),
       status: asString(data.status) || undefined,
       kicker: asString(data.kicker) || undefined,
       order: asOrder(data.order),
@@ -155,6 +182,7 @@ async function loadCollection(collection: Collection): Promise<Entry[]> {
       year: asYear(data.year),
       period: asYear(data.year) ? `${asYear(data.year)}年度` : undefined,
       facts: asFacts(data.facts),
+      hidden,
       html: await renderMarkdown(parsed.content, collection, entry.name),
     })
   }

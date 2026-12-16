@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { PostRow } from '@/components/PostRow'
 import { getPosts } from '@/lib/content'
 
-export const metadata: Metadata = {
-  title: 'ブログ',
-  description: '設計、製作、試験の記録です。記事と画像は同じフォルダに置きます。',
-}
+export const metadata: Metadata = pageMetadata({
+  title: 'ニュース',
+  description: '和歌山大学宇宙開発プロジェクト（WSP）のニュース。ロケットと気球の設計、製作、燃焼試験、打上げの記録です。',
+  path: '/blog',
+})
 
 export default async function BlogPage() {
   const posts = await getPosts()
@@ -13,11 +15,8 @@ export default async function BlogPage() {
   return (
     <div className="wrap page">
       <header className="page-intro">
-        <p className="eyebrow">Blog</p>
-        <h1>ブログ</h1>
-        <p className="lede">
-          一記事につき一フォルダ。本文は index.md、写真や図はその隣です。Markdown の相対パスが、そのままページの画像になります。
-        </p>
+        <p className="eyebrow">News</p>
+        <h1>ニュース</h1>
       </header>
       {posts.length === 0 ? (
         <p className="note">まだ記録がありません。</p>

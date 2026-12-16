@@ -1,14 +1,17 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { PersonMessage } from '@/components/PersonMessage'
 import { ProjectCard } from '@/components/ProjectCard'
 import { getProjects } from '@/lib/content'
 import { features, representative } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: '活動紹介',
-  description: 'WSPのプロジェクトは、ハイブリッドロケットと成層圏気球の二つです。',
-}
+  description:
+    '和歌山大学宇宙開発プロジェクト（WSP）の活動紹介。ハイブリッドロケットと成層圏気球の二つのプロジェクトを、学生が構想から打上げ・放球まで進めています。',
+  path: '/projects',
+})
 
 export default async function ProjectsPage() {
   const projects = await getProjects()

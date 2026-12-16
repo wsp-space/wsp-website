@@ -4,3 +4,5 @@ out
 public/media
 .DS_Store
 *.log
+tsconfig.tsbuildinfo
+bun.lock

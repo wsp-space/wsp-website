@@ -1,12 +1,14 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import Link from 'next/link'
 import { media, site, socialLinks } from '@/lib/site'
-import { sponsors, sponsorTiers } from '@/lib/sponsors'
+import { sponsors } from '@/lib/sponsors'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: '協賛',
-  description: 'WSPの活動を支えてくださる企業・団体の皆さまと、協賛のお願いです。',
-}
+  description: '和歌山大学宇宙開発プロジェクト（WSP）を支えてくださる企業・団体の皆さまのご紹介と、ご協賛のお願いです。',
+  path: '/sponsors',
+})
 
 const uses = [
   {
@@ -28,10 +30,10 @@ const uses = [
 ]
 
 const forms = [
-  { name: '資金のご協賛', body: '活動費として、年度ごとの材料費や遠征費に充てます。' },
+  { name: '資金および渡航費のご協賛', body: '活動費として、年度ごとの材料費や遠征費に充てます。' },
   { name: '物品・材料のご提供', body: '金属材や樹脂、電子部品、工具など、製作に使う物品のご提供です。' },
   { name: '技術・加工のご支援', body: '加工のご協力や、設計・安全面についての技術的な助言です。' },
-  { name: '場所のご提供', body: '燃焼試験や放球、作業のための場所のご提供です。' },
+  { name: '場所のご提供', body: '作業のための場所のご提供です。' },
 ]
 
 const returns = [
@@ -42,15 +44,18 @@ const returns = [
 ]
 
 export default function SponsorsPage() {
-  const instagram = socialLinks.find((link) => link.label === 'Instagram')
+  // メールアドレスがないときの問い合わせ先。
+  const contactLinks = socialLinks.filter((link) => link.label === 'Instagram' || link.label === 'X')
 
   return (
     <div className="wrap page">
       <header className="page-intro">
         <p className="eyebrow">Sponsors</p>
-        <h1>空へ上げるものは、地上で支えられている。</h1>
+        <h1>空へ挑む力は、地上にある。</h1>
         <p className="lede">
-          WSPの活動は、材料も試験も遠征も、学生だけでは賄いきれません。協賛してくださる企業・団体の皆さまのおかげで、設計から打上・放球までを続けられています。
+          私たちの挑戦は、学生の力だけでは実現できません。
+          ご協賛いただく企業・団体の皆さまの支えがあるからこそ、
+          設計から打ち上げ・放球までの歩みを続けることができています。
         </p>
       </header>
 
@@ -62,35 +67,55 @@ export default function SponsorsPage() {
               現在、協賛してくださる企業・団体の皆さまを募集しています。ご協賛いただいた方のお名前は、ここに掲載します。
             </p>
           ) : (
-            sponsorTiers.map((tier) => {
-              const list = sponsors.filter((sponsor) => sponsor.tier === tier.key)
-              if (list.length === 0) return null
-              return (
-                <div key={tier.key} className={`sponsor-tier sponsor-tier-${tier.key}`}>
-                  <h3>{tier.label}</h3>
-                  <ul className="sponsor-grid">
-                    {list.map((sponsor) => {
-                      const inner = sponsor.logo ? (
-                        <img src={media(sponsor.logo)} alt={sponsor.name} />
-                      ) : (
-                        <span className="sponsor-name">{sponsor.name}</span>
-                      )
-                      return (
-                        <li key={sponsor.name}>
-                          {sponsor.url ? (
-                            <a className="sponsor-cell" href={sponsor.url} target="_blank" rel="noopener noreferrer">
-                              {inner}
-                            </a>
-                          ) : (
-                            <span className="sponsor-cell">{inner}</span>
-                          )}
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </div>
-              )
-            })
+            <ul className="sponsor-list">
+              {sponsors.map((sponsor) => (
+                <li key={sponsor.name} className="sponsor-row">
+                  <div className="sponsor-logo">
+                    {sponsor.logo ? (
+                      <img src={media(sponsor.logo)} alt="" />
+                    ) : (
+                      <span className="sponsor-initial" aria-hidden="true">
+                        {sponsor.name.replace(/^(株式会社|有限会社|一般社団法人|公益財団法人)\s*/, '').slice(0, 1)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="sponsor-body">
+                    <h3 className="sponsor-name">{sponsor.name}</h3>
+                    {sponsor.about || sponsor.support ? (
+                      <dl className="sponsor-details">
+                        {sponsor.about ? (
+                          <div>
+                            <dt>企業について</dt>
+                            <dd>{sponsor.about}</dd>
+                          </div>
+                        ) : null}
+                        {sponsor.support ? (
+                          <div>
+                            <dt>ご協賛内容</dt>
+                            <dd>
+                              {Array.isArray(sponsor.support) ? (
+                                <ul>
+                                  {sponsor.support.map((item) => (
+                                    <li key={item}>{item}</li>
+                                  ))}
+                                </ul>
+                              ) : (
+                                sponsor.support
+                              )}
+                            </dd>
+                          </div>
+                        ) : null}
+                      </dl>
+                    ) : null}
+                    {sponsor.url ? (
+                      <a className="sponsor-link" href={sponsor.url} target="_blank" rel="noopener noreferrer">
+                        ウェブサイト ↗
+                      </a>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
           )}
         </section>
 
@@ -134,10 +159,18 @@ export default function SponsorsPage() {
             ご協賛についてのご相談は、
             {site.sponsorContact ? (
               <a href={`mailto:${site.sponsorContact}`}>{site.sponsorContact}</a>
-            ) : instagram ? (
-              <a href={instagram.href} target="_blank" rel="noopener noreferrer">
-                Instagram
-              </a>
+            ) : contactLinks.length > 0 ? (
+              <>
+                {contactLinks.map((link, index) => (
+                  <span key={link.label}>
+                    {index > 0 && 'または'}
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.label}
+                    </a>
+                  </span>
+                ))}
+                のDM
+              </>
             ) : (
               'SNS'
             )}

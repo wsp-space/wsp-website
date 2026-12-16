@@ -8,6 +8,7 @@ export function ProjectCard({ project }: { project: Entry }) {
       <div className="card-body">
         <div className="card-meta">
           <span className="kicker">{project.kicker}</span>
+          {project.hidden ? <span className="status status-hidden">非公開</span> : null}
           {project.status ? <span className="status">{project.status}</span> : null}
         </div>
         <h3>{project.title}</h3>

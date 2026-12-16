@@ -1,14 +1,20 @@
 export const site = {
   name: 'WSP',
-  title: 'WSP 宇宙開発プロジェクト',
+  fullName: '和歌山大学宇宙開発プロジェクト',
+  // 検索結果やブラウザのタブに出る名前。「和歌山大学」「宇宙開発」で探されたときに当たるようにする。
+  title: '和歌山大学宇宙開発プロジェクト WSP',
   description:
-    'ハイブリッドロケットと成層圏気球を、学生の手で設計・製作・試験まで進める宇宙開発プロジェクトです。',
+    '和歌山大学の学生団体、和歌山大学宇宙開発プロジェクト（WSP）の公式サイトです。ハイブリッドロケットと成層圏気球を、学生の手で設計・製作し、打上げ・放球まで進めています。',
+  university: { name: '和歌山大学', url: 'https://www.wakayama-u.ac.jp/' },
   url: 'https://www.wsp-wakayama.space',
   repo: 'https://github.com/wsp-space/wsp-website',
   org: 'https://github.com/wsp-space',
   joinForm: 'https://forms.cloud.microsoft/r/srE7ADRLKr',
-  // 協賛のお問い合わせ先のメールアドレス。空のときは Instagram への案内になります。
+  // 協賛のお問い合わせ先のメールアドレス。空のときは Instagram と X への案内になります。
   sponsorContact: '',
+  // Google Search Console の「HTML タグ」で確認するときの content の値。
+  // <meta name="google-site-verification" content="ここ" /> の「ここ」の部分だけを書く。
+  googleVerification: '',
 }
 
 // 公開するページの切り替え。
@@ -24,6 +30,9 @@ export const socialLinks = [
   { label: 'GitHub', href: site.org },
 ]
 
+// media() がこの値を使うので、media() を呼ぶ定義（representative など）より上に置く。
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+
 export type Person = {
   name: string
   role: string
@@ -32,42 +41,40 @@ export type Person = {
 }
 
 export const representative: Person = {
-  name: '鈴木 一郎',
-  role: 'WSP 代表（システム工学部 3年）',
+  name: '寺本恒輝',
+  role: '団体代表（経済学部77期生）',
   message: [
-    'WSP は、和歌山から宇宙を目指す学生のプロジェクトです。ハイブリッドロケットと成層圏気球の二つを、計画から打上・放球、回収まで、すべて自分たちの手で進めています。',
-    'ロケットも気球も、一人では飛ばせません。図面を引く人、配線をする人、手順書を書く人、写真を撮る人。それぞれの持ち場がつながって、はじめて一回の打上になります。',
-    '経験は問いません。宇宙に少しでも興味があれば、ぜひ一度、活動を見に来てください。',
+    'WSPは、「和歌山から宇宙へ」をモットーに活動するプロジェクトです。ハイブリッドロケットの打上実験と成層圏気球の放球実験の2津を軸に、計画から打上・放球、回収まで、すべて自分たちの手で進めています。',
+    'ロケットも気球も、一人では飛ばせません。プロジェクトの構成員全員の協力が必要不可欠です．WSPでは将来プロジェクトの運営をできる，宇宙開発フロンティアを育成しています．',
   ],
+  photo: media('/people/photo-kt.jpg'),
 }
-
-export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
 export const yearSteps = [
   {
     n: '01',
     title: '構想',
-    body: '何を飛ばし、何を測るかを一文で決める。目標高度より先に、成功と中止の条件を書く。',
+    body: '何を飛ばし、何を測るかを一文で決める。サクセスクライテリアを設定。',
   },
   {
     n: '02',
     title: '設計',
-    body: '機体やペイロード、推進、電装の取り合いや寸法を図面に落とす。届く部品の寸法も同じ紙に書く。',
+    body: '機体やペイロードの全貌を図面に落とす。届く部品の寸法も同じ紙に書く。',
   },
   {
     n: '03',
     title: '製作',
-    body: '加工、プリント、結線。図面と現物がずれた箇所は、その週の記録に残す。',
+    body: '加工、プリント、結線。毎日確実に作業を進める。',
   },
   {
     n: '04',
     title: '試験',
-    body: '燃焼試験、低温試験、通信と追跡。人の配置と退避を、スイッチを入れる前に地面へ出す。',
+    body: '燃焼試験、低温試験、通信。安全、そして安心な実験環境づくりを目指す',
   },
   {
     n: '05',
     title: '報告',
-    body: '結果と中止の理由をブログに残し、次の図面へ戻す。',
+    body: '結果や反省点をまとめ、次の図面を広げる。',
   },
 ]
 

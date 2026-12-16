@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { ArchiveRail } from '@/components/ArchiveRail'
 import { getArchive, type ArchiveCategory } from '@/lib/content'
 import { features } from '@/lib/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: '過去プロジェクト',
-  description: 'WSPがこれまでに打ち上げたハイブリッドロケットと、放球した成層圏気球の記録です。',
-}
+  description: '和歌山大学宇宙開発プロジェクト（WSP）がこれまでに打ち上げたハイブリッドロケットと、放球した成層圏気球の記録です。',
+  path: '/archive',
+})
 
 const categories: { key: ArchiveCategory; kicker: string; title: string }[] = [
   { key: 'rocket', kicker: 'Rocket', title: 'ハイブリッドロケット' },
@@ -43,6 +45,7 @@ export default async function ArchivePage() {
               cover: entry.cover,
               period: entry.period,
               status: entry.status,
+              hidden: entry.hidden,
             }))}
         />
       ))}

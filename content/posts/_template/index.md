@@ -6,6 +6,8 @@ cover: ./photo.svg
 tags:
   - 活動記録
 draft: true
+published: false
+
 ---
 
 このフォルダは雛形です。名前が `_` で始まるので、サイトには出ません。

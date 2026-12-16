@@ -10,6 +10,7 @@ export type RailItem = {
   cover?: string
   period?: string
   status?: string
+  hidden?: boolean
 }
 
 type Props = {
@@ -100,6 +101,7 @@ export function ArchiveRail({ id, kicker, title, items }: Props) {
               <span className="rail-body">
                 <span className="rail-meta">
                   <span className="rail-period">{item.period}</span>
+                  {item.hidden ? <span className="status status-hidden">非公開</span> : null}
                   {item.status ? <span className="status">{item.status}</span> : null}
                 </span>
                 <span className="rail-title">{item.title}</span>

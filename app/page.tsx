@@ -1,9 +1,13 @@
+import type { Metadata } from 'next'
 import type { CSSProperties } from 'react'
 import Link from 'next/link'
 import { PostRow } from '@/components/PostRow'
 import { ProjectCard } from '@/components/ProjectCard'
 import { getPosts, getProjects } from '@/lib/content'
+import { pageMetadata } from '@/lib/seo'
 import { media, yearSteps } from '@/lib/site'
+
+export const metadata: Metadata = pageMetadata({ path: '/' })
 
 export default async function HomePage() {
   const [projects, posts] = await Promise.all([getProjects(), getPosts()])
@@ -21,14 +25,14 @@ export default async function HomePage() {
               自分たちの手で。
             </h1>
             <p className="lede">
-              WSPは、ハイブリッドロケットと成層圏気球を学生の手で設計・製作・試験するところまで進める宇宙開発プロジェクトです。
+              和歌山大学宇宙開発プロジェクト（WSP）は、ハイブリッドロケットと成層圏気球を学生の手で設計・製作・試験するところまで進める宇宙開発プロジェクトです。
             </p>
             <div className="hero-actions">
               <Link href="/projects" className="btn btn-brass">
                 活動紹介を見る
               </Link>
               <Link href="/blog" className="btn btn-line">
-                ブログ
+                ニュース
               </Link>
             </div>
           </div>
@@ -78,11 +82,11 @@ export default async function HomePage() {
         <div className="wrap">
           <div className="section-head">
             <div>
-              <p className="eyebrow">03 — Blog</p>
-              <h2>ブログ</h2>
+              <p className="eyebrow">03 — News</p>
+              <h2>ニュース</h2>
             </div>
             <Link href="/blog" className="text-link">
-              ブログ一覧
+              ニュース一覧
             </Link>
           </div>
           <div className="log-list">
